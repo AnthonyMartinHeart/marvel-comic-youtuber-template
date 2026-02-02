@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚡ Marvel Comics - Youtuber Template</title>
+    <meta name="description" content="Plantilla estilo Comic de Marvel para Youtubers e Influencers">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'comic-red': '#FF0000',
+                        'comic-yellow': '#FFD700',
+                        'comic-blue': '#0066FF',
+                        'comic-black': '#000000',
+                        'comic-white': '#FFFFFF',
+                    },
+                    fontFamily: {
+                        'comic': ['Bangers', 'cursive'],
+                        'hero': ['Bungee', 'cursive'],
+                        'body': ['Comic Neue', 'cursive'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Bungee&family=Comic+Neue:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Comic Neue', cursive;
+            background: #FFD700;
+            overflow-x: hidden;
+        }
+        
+        /* EFECTOS DE COMIC */
+        .halftone-bg {
+            background-color: #FFD700;
+            background-image: 
+                radial-gradient(circle, #000 1px, transparent 1px),
+                radial-gradient(circle, #FF0000 1px, transparent 1px);
+            background-size: 20px 20px, 15px 15px;
+            background-position: 0 0, 7px 7px;
+        }
+        
+        /* BORDES ESTILO COMIC */
+        .comic-border {
+            border: 6px solid #000;
+            box-shadow: 
+                0 0 0 2px #FFD700,
+                8px 8px 0 0 #000;
+        }
+        
+        /* PANEL DE COMIC */
+        .comic-panel {
+            background: white;
+            border: 5px solid #000;
+            box-shadow: 10px 10px 0 rgba(0,0,0,0.8);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .comic-panel::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 0;
+            height: 0;
+            border-style: solid;
+            border-width: 0 50px 50px 0;
+            border-color: transparent #FF0000 transparent transparent;
+            filter: drop-shadow(-2px 2px 3px rgba(0,0,0,0.4));
+        }
+        
+        .comic-panel::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 0;
+            height: 0;
+            border-style: solid;
+            border-width: 0 45px 45px 0;
+            border-color: transparent #FFD700 transparent transparent;
+        }
+        
+        /* BURBUJAS DE DIÁLOGO */
+        .speech-bubble {
+            background: white;
+            border: 4px solid #000;
+            border-radius: 30px;
+            padding: 20px 30px;
+            position: relative;
+            box-shadow: 6px 6px 0 rgba(0,0,0,0.3);
+        }
+        
+        .speech-bubble::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 30px;
+            width: 0;
+            height: 0;
+            border: 15px solid transparent;
+            border-top-color: #000;
+            border-bottom: 0;
+        }
+        
+        .speech-bubble::before {
+            content: '';
+            position: absolute;
+            bottom: -14px;
+            left: 34px;
+            width: 0;
+            height: 0;
+            border: 11px solid transparent;
+            border-top-color: white;
+            border-bottom: 0;
+            z-index: 1;
+        }
+        
+        /* TEXTO ESTILO COMIC */
+        .comic-text {
+            font-family: 'Bangers', cursive;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            -webkit-text-stroke: 3px #000;
+            paint-order: stroke fill;
+            text-shadow: 5px 5px 0 rgba(0,0,0,0.5);
+        }
+        
+        .comic-title {
+            font-family: 'Bungee', cursive;
+            font-size: 5rem;
+            line-height: 1;
+            -webkit-text-stroke: 4px #000;
+            paint-order: stroke fill;
+        }
+        
+        /* ONOMATOPEYAS */
+        .onomatopoeia {
+            font-family: 'Bangers', cursive;
+            font-size: 4rem;
+            color: #FF0000;
+            -webkit-text-stroke: 3px #000;
+            paint-order: stroke fill;
+            transform: rotate(-15deg);
+            animation: pow 1s ease-in-out infinite;
+        }
+        
+        @keyframes pow {
+            0%, 100% { transform: rotate(-15deg) scale(1); }
+            50% { transform: rotate(-15deg) scale(1.1); }
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(-5px, -5px) rotate(-2deg); }
+            75% { transform: translate(5px, 5px) rotate(2deg); }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+        
+        /* BOTONES ESTILO COMIC */
+        .comic-btn {
+            background: #FF0000;
+            color: white;
+            border: 5px solid #000;
+            font-family: 'Bangers', cursive;
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+            padding: 15px 40px;
+            box-shadow: 6px 6px 0 #000;
+            transition: all 0.2s;
+            cursor: pointer;
+            text-transform: uppercase;
+        }
+        
+        .comic-btn:hover {
+            background: #FFD700;
+            color: #000;
+            transform: translate(3px, 3px);
+            box-shadow: 3px 3px 0 #000;
+        }
+        
+        .comic-btn:active {
+            transform: translate(6px, 6px);
+            box-shadow: 0 0 0 #000;
+        }
+        
+        /* CARDS DE VIDEO ESTILO COMIC */
+        .video-comic-card {
+            background: white;
+            border: 5px solid #000;
+            box-shadow: 8px 8px 0 #000;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .video-comic-card:hover {
+            transform: translate(-4px, -4px);
+            box-shadow: 12px 12px 0 #000;
+        }
+        
+        /* BADGE ESTILO COMIC */
+        .comic-badge {
+            background: #FF0000;
+            color: white;
+            border: 3px solid #000;
+            padding: 8px 20px;
+            font-family: 'Bangers', cursive;
+            transform: rotate(-5deg);
+            box-shadow: 4px 4px 0 #000;
+            display: inline-block;
+        }
+        
+        /* STAR BURST */
+        .starburst {
+            position: relative;
+            width: 150px;
+            height: 150px;
+            background: #FFD700;
+            clip-path: polygon(
+                50% 0%, 61% 35%, 98% 35%, 68% 57%, 
+                79% 91%, 50% 70%, 21% 91%, 32% 57%, 
+                2% 35%, 39% 35%
+            );
+            border: 4px solid #000;
+        }
+        
+        /* ZIGZAG DIVIDER */
+        .zigzag {
+            position: relative;
+            height: 30px;
+            background: linear-gradient(
+                135deg,
+                #FFD700 25%,
+                transparent 25%
+            ),
+            linear-gradient(
+                225deg,
+                #FFD700 25%,
+                transparent 25%
+            );
+            background-size: 30px 30px;
+            background-position: 0 0;
+        }
+        
+        /* NAVBAR COMIC */
+        .comic-navbar {
+            background: white;
+            border-bottom: 6px solid #000;
+            box-shadow: 0 6px 0 #FF0000;
+        }
+        
+        /* STATS CIRCULAR */
+        .stat-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 6px solid #000;
+            background: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 8px 8px 0 #000;
+            position: relative;
+        }
+        
+        .stat-circle::before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            width: 30px;
+            height: 30px;
+            background: #FF0000;
+            border-radius: 50%;
+            border: 3px solid #000;
+        }
+        
+        /* YOUTUBE PLAY BUTTON */
+        .yt-play {
+            width: 80px;
+            height: 80px;
+            background: #FF0000;
+            border-radius: 50%;
+            border: 5px solid #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 6px 6px 0 #000;
+            transition: all 0.3s;
+        }
+        
+        .yt-play:hover {
+            transform: scale(1.2) rotate(360deg);
+        }
+        
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .comic-title { font-size: 3rem; }
+            .onomatopoeia { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body class="halftone-bg">
+    
+    <!-- NAVBAR ESTILO COMIC -->
+    <nav class="comic-navbar fixed w-full z-50">
+        <div class="max-w-7xl mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <!-- Logo -->
+                <div class="flex items-center space-x-4">
+                    <div class="w-16 h-16 bg-comic-red border-4 border-black flex items-center justify-center shadow-lg transform hover:rotate-12 transition-transform">
+                        <span class="text-4xl font-hero text-white">M</span>
+                    </div>
+                    <div>
+                        <div class="font-hero text-2xl text-black leading-none">TU NOMBRE</div>
+                        <div class="font-comic text-xs text-comic-red">YOUTUBER HERO!</div>
+                    </div>
+                </div>
+                
+                <!-- Menu Desktop -->
+                <div class="hidden md:flex space-x-6 items-center">
+                    <a href="#inicio" class="comic-badge text-sm hover:scale-110 transition-transform">INICIO</a>
+                    <a href="#sobre-mi" class="comic-badge text-sm bg-comic-blue hover:scale-110 transition-transform">SOBRE MÍ</a>
+                    <a href="#videos" class="comic-badge text-sm bg-comic-yellow text-black hover:scale-110 transition-transform">VIDEOS</a>
+                    <a href="#contacto" class="comic-badge text-sm bg-black text-white hover:scale-110 transition-transform">CONTACTO</a>
+                </div>
+                
+                <!-- Mobile Menu -->
+                <button class="md:hidden text-4xl">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION - ESTILO COMIC -->
+    <section id="inicio" class="min-h-screen flex items-center pt-32 pb-20 relative overflow-hidden">
+        <!-- Onomatopeyas de fondo -->
+        <div class="absolute top-20 right-10 onomatopoeia text-comic-yellow opacity-30 hidden md:block">POW!</div>
+        <div class="absolute bottom-20 left-10 onomatopoeia text-comic-blue opacity-30 hidden md:block">BOOM!</div>
+        
+        <div class="max-w-7xl mx-auto px-4 w-full relative z-10">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <!-- Columna Izquierda -->
+                <div class="space-y-8">
+                    <!-- Badge Superior -->
+                    <div class="inline-block">
+                        <div class="speech-bubble inline-block">
+                            <p class="font-comic text-xl font-bold text-black">
+                                ⚡ CONTENT CREATOR ⚡
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- Título Principal -->
+                    <div>
+                        <h1 class="comic-title text-comic-red mb-4">
+                            ¡SÚPER
+                        </h1>
+                        <h1 class="comic-title text-comic-blue mb-4">
+                            CONTENIDO
+                        </h1>
+                        <h1 class="comic-title text-black">
+                            ÉPICO!
+                        </h1>
+                    </div>
+                    
+                    <!-- Descripción -->
+                    <div class="comic-panel p-8 bg-white">
+                        <p class="font-body text-xl text-black leading-relaxed">
+                            <span class="font-bold text-2xl text-comic-red">¡Hola héroes!</span> 
+                            Soy un youtuber apasionado por crear contenido increíble que 
+                            <span class="bg-comic-yellow px-2 py-1 font-bold">INSPIRA</span> y 
+                            <span class="bg-comic-red text-white px-2 py-1 font-bold">ENTRETIENE</span> 
+                            a millones de personas.
+                        </p>
+                    </div>
+                    
+                    <!-- Botones -->
+                    <div class="flex flex-wrap gap-6">
+                        <button class="comic-btn">
+                            <i class="fab fa-youtube mr-2"></i> VER VIDEOS
+                        </button>
+                        <button class="comic-btn bg-comic-blue">
+                            <i class="fas fa-rocket mr-2"></i> SUSCRIBIRSE
+                        </button>
+                    </div>
+                    
+                    <!-- Social Media -->
+                    <div class="flex gap-4">
+                        <a href="#" class="w-14 h-14 bg-comic-red border-4 border-black flex items-center justify-center hover:scale-125 transition-transform shadow-lg">
+                            <i class="fab fa-youtube text-2xl text-white"></i>
+                        </a>
+                        <a href="#" class="w-14 h-14 bg-comic-blue border-4 border-black flex items-center justify-center hover:scale-125 transition-transform shadow-lg">
+                            <i class="fab fa-instagram text-2xl text-white"></i>
+                        </a>
+                        <a href="#" class="w-14 h-14 bg-black border-4 border-black flex items-center justify-center hover:scale-125 transition-transform shadow-lg">
+                            <i class="fab fa-twitter text-2xl text-white"></i>
+                        </a>
+                        <a href="#" class="w-14 h-14 bg-purple-600 border-4 border-black flex items-center justify-center hover:scale-125 transition-transform shadow-lg">
+                            <i class="fab fa-twitch text-2xl text-white"></i>
+                        </a>
+                        <a href="#" class="w-14 h-14 bg-comic-yellow border-4 border-black flex items-center justify-center hover:scale-125 transition-transform shadow-lg">
+                            <i class="fab fa-tiktok text-2xl text-black"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Columna Derecha - Imagen Hero -->
+                <div class="relative">
+                    <!-- Imagen principal -->
+                    <div class="comic-border rounded-lg overflow-hidden bg-white">
+                        <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=800" 
+                             alt="Hero" 
+                             class="w-full aspect-square object-cover">
+                    </div>
+                    
+                    <!-- Starburst con estadística -->
+                    <div class="absolute -bottom-10 -right-10 starburst flex flex-col items-center justify-center animate-float">
+                        <span class="font-hero text-3xl text-black">1M+</span>
+                        <span class="font-comic text-sm text-black font-bold">SUBS</span>
+                    </div>
+                    
+                    <!-- Onomatopeya -->
+                    <div class="absolute -top-8 -left-8 transform -rotate-12">
+                        <span class="font-comic text-5xl text-comic-red" style="-webkit-text-stroke: 3px #000; paint-order: stroke fill;">
+                            WHAAM!
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ZIGZAG DIVIDER -->
+    <div class="zigzag"></div>
+
+    <!-- STATS SECTION - ESTILO COMIC -->
+    <section id="estadisticas" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <!-- Título -->
+            <div class="text-center mb-16">
+                <h2 class="comic-text text-6xl text-comic-red mb-4">¡MIS SÚPER STATS!</h2>
+                <div class="w-32 h-2 bg-black mx-auto"></div>
+            </div>
+            
+            <!-- Stats Grid -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12">
+                <div class="flex flex-col items-center space-y-4 group">
+                    <div class="stat-circle group-hover:scale-110 transition-transform">
+                        <i class="fas fa-users text-3xl text-comic-red mb-2"></i>
+                        <div class="font-hero text-3xl text-black">1.2M</div>
+                    </div>
+                    <div class="comic-badge text-sm">SUSCRIPTORES</div>
+                </div>
+                
+                <div class="flex flex-col items-center space-y-4 group">
+                    <div class="stat-circle group-hover:scale-110 transition-transform">
+                        <i class="fas fa-video text-3xl text-comic-blue mb-2"></i>
+                        <div class="font-hero text-3xl text-black">500+</div>
+                    </div>
+                    <div class="comic-badge bg-comic-blue text-sm">VIDEOS</div>
+                </div>
+                
+                <div class="flex flex-col items-center space-y-4 group">
+                    <div class="stat-circle group-hover:scale-110 transition-transform">
+                        <i class="fas fa-eye text-3xl text-comic-yellow mb-2"></i>
+                        <div class="font-hero text-3xl text-black">50M+</div>
+                    </div>
+                    <div class="comic-badge bg-comic-yellow text-black text-sm">VISTAS</div>
+                </div>
+                
+                <div class="flex flex-col items-center space-y-4 group">
+                    <div class="stat-circle group-hover:scale-110 transition-transform">
+                        <i class="fas fa-trophy text-3xl text-yellow-500 mb-2"></i>
+                        <div class="font-hero text-3xl text-black">3</div>
+                    </div>
+                    <div class="comic-badge bg-black text-white text-sm">AÑOS</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ZIGZAG DIVIDER -->
+    <div class="zigzag rotate-180"></div>
+
+    <!-- SOBRE MÍ - ESTILO COMIC PANEL -->
+    <section id="sobre-mi" class="py-20 halftone-bg">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <!-- Imagen -->
+                <div class="relative">
+                    <div class="comic-border rounded-lg overflow-hidden bg-white">
+                        <img src="https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?w=800" 
+                             alt="About" 
+                             class="w-full aspect-[4/3] object-cover">
+                    </div>
+                    <div class="absolute -top-6 -right-6 bg-comic-red border-4 border-black p-4 transform rotate-12 shadow-xl">
+                        <span class="font-comic text-2xl text-white font-bold">BOOM!</span>
+                    </div>
+                </div>
+                
+                <!-- Contenido -->
+                <div class="space-y-6">
+                    <div class="comic-badge inline-block">ORIGEN DEL HÉROE</div>
+                    <h2 class="comic-text text-5xl text-comic-red">MI HISTORIA</h2>
+                    
+                    <div class="comic-panel p-6 space-y-4">
+                        <p class="font-body text-lg text-black leading-relaxed">
+                            <span class="text-2xl font-bold text-comic-red">¡Todo comenzó hace 3 años!</span> 
+                            Con una <span class="font-bold text-comic-blue">cámara</span> y un <span class="font-bold text-comic-red">sueño</span>, decidí crear contenido que pudiera <span class="font-bold text-comic-blue">cambiar vidas</span>.
+                        </p>
+                        <p class="font-body text-lg text-black leading-relaxed">
+                            Desde <span class="bg-comic-yellow px-2 font-bold">gaming</span> hasta 
+                            <span class="bg-comic-blue text-white px-2 font-bold">vlogs</span>, mi misión 
+                            es crear una comunidad increíble de <span class="font-bold text-comic-red">héroes</span> como tú.
+                        </p>
+                    </div>
+                    
+                    <!-- Lista de características -->
+                    <div class="space-y-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 bg-comic-red border-2 border-black flex items-center justify-center">
+                                <i class="fas fa-check text-white"></i>
+                            </div>
+                            <span class="font-comic text-lg font-bold">Videos diarios en YouTube</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 bg-comic-blue border-2 border-black flex items-center justify-center">
+                                <i class="fas fa-check text-white"></i>
+                            </div>
+                            <span class="font-comic text-lg font-bold">Streams semanales ÉPICOS</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 bg-comic-yellow border-2 border-black flex items-center justify-center">
+                                <i class="fas fa-check text-black"></i>
+                            </div>
+                            <span class="font-comic text-lg font-bold">Colaboraciones con marcas TOP</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VIDEOS SECTION - ESTILO COMIC GRID -->
+    <section id="videos" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <!-- Título -->
+            <div class="text-center mb-16 relative">
+                <div class="absolute top-0 left-1/4 transform -translate-x-1/2 -rotate-12 hidden md:block">
+                    <span class="onomatopoeia text-comic-red text-6xl opacity-20">ZAP!</span>
+                </div>
+                <span class="comic-badge inline-block mb-4">🎬 MIS VIDEOS</span>
+                <h2 class="comic-text text-6xl text-black">
+                    ¡CONTENIDO <span class="text-comic-red">EXPLOSIVO!</span>
+                </h2>
+                <div class="absolute top-0 right-1/4 transform translate-x-1/2 rotate-12 hidden md:block">
+                    <span class="onomatopoeia text-comic-blue text-6xl opacity-20">BAM!</span>
+                </div>
+            </div>
+            
+            <!-- Video Grid -->
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Video 1 -->
+                <div class="video-comic-card overflow-hidden group cursor-pointer">
+                    <!-- Thumbnail -->
+                    <div class="relative aspect-video overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1614680376573-df3480f0c6ff?w=800" 
+                             alt="Video" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
+                        
+                        <!-- Play Button -->
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="yt-play group-hover:scale-125 transition-transform">
+                                <i class="fas fa-play text-2xl text-white ml-1"></i>
+                            </div>
+                        </div>
+                        
+                        <!-- Badge -->
+                        <div class="absolute top-3 right-3">
+                            <div class="bg-comic-red border-3 border-black px-3 py-1 font-comic text-sm text-white font-bold transform -rotate-3">
+                                🔥 TRENDING
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Info -->
+                    <div class="p-6 bg-white space-y-3">
+                        <h3 class="font-comic text-2xl font-bold text-black group-hover:text-comic-red transition-colors">
+                            MI SETUP GAMING 2026
+                        </h3>
+                        <p class="font-body text-gray-700">
+                            ¡El setup más ÉPICO que vas a ver! Todo lo que necesitas para ser un streamer PRO.
+                        </p>
+                        <div class="flex items-center justify-between pt-3 border-t-4 border-black">
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-eye text-comic-red"></i>
+                                <span class="font-comic font-bold">2.5M</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-clock text-comic-blue"></i>
+                                <span class="font-comic font-bold">2 días</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Video 2 -->
+                <div class="video-comic-card overflow-hidden group cursor-pointer">
+                    <div class="relative aspect-video overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=800" 
+                             alt="Video" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
+                        
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="yt-play group-hover:scale-125 transition-transform">
+                                <i class="fas fa-play text-2xl text-white ml-1"></i>
+                            </div>
+                        </div>
+                        
+                        <div class="absolute top-3 right-3">
+                            <div class="bg-comic-yellow border-3 border-black px-3 py-1 font-comic text-sm text-black font-bold transform -rotate-3">
+                                ⭐ POPULAR
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="p-6 bg-white space-y-3">
+                        <h3 class="font-comic text-2xl font-bold text-black group-hover:text-comic-red transition-colors">
+                            24 HORAS GAMING
+                        </h3>
+                        <p class="font-body text-gray-700">
+                            ¡El RETO más LOCO! 24 horas jugando sin parar. ¿Podré lograrlo?
+                        </p>
+                        <div class="flex items-center justify-between pt-3 border-t-4 border-black">
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-eye text-comic-red"></i>
+                                <span class="font-comic font-bold">3.8M</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-clock text-comic-blue"></i>
+                                <span class="font-comic font-bold">1 sem</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Video 3 -->
+                <div class="video-comic-card overflow-hidden group cursor-pointer">
+                    <div class="relative aspect-video overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?w=800" 
+                             alt="Video" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
+                        
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="yt-play group-hover:scale-125 transition-transform">
+                                <i class="fas fa-play text-2xl text-white ml-1"></i>
+                            </div>
+                        </div>
+                        
+                        <div class="absolute top-3 right-3">
+                            <div class="bg-purple-600 border-3 border-black px-3 py-1 font-comic text-sm text-white font-bold transform -rotate-3">
+                                💜 NUEVO
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="p-6 bg-white space-y-3">
+                        <h3 class="font-comic text-2xl font-bold text-black group-hover:text-comic-red transition-colors">
+                            MEET & GREET
+                        </h3>
+                        <p class="font-body text-gray-700">
+                            ¡Conociendo a la COMUNIDAD más INCREÍBLE! Gracias por todo su apoyo.
+                        </p>
+                        <div class="flex items-center justify-between pt-3 border-t-4 border-black">
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-eye text-comic-red"></i>
+                                <span class="font-comic font-bold">1.2M</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-clock text-comic-blue"></i>
+                                <span class="font-comic font-bold">2 sem</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CTA Ver Más -->
+            <div class="text-center mt-16">
+                <button class="comic-btn text-xl">
+                    <i class="fab fa-youtube mr-2"></i> VER TODOS LOS VIDEOS
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- SPONSORS SECTION -->
+    <section class="py-20 halftone-bg">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-12">
+                <span class="comic-badge inline-block mb-4">🤝 COLABORACIONES</span>
+                <h2 class="comic-text text-5xl text-comic-red">MARCAS HEROICAS</h2>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div class="comic-panel bg-white p-8 flex items-center justify-center h-40 group hover:scale-105 transition-transform">
+                    <span class="font-hero text-3xl text-black">MARCA 1</span>
+                </div>
+                <div class="comic-panel bg-white p-8 flex items-center justify-center h-40 group hover:scale-105 transition-transform">
+                    <span class="font-hero text-3xl text-black">MARCA 2</span>
+                </div>
+                <div class="comic-panel bg-white p-8 flex items-center justify-center h-40 group hover:scale-105 transition-transform">
+                    <span class="font-hero text-3xl text-black">MARCA 3</span>
+                </div>
+                <div class="comic-panel bg-white p-8 flex items-center justify-center h-40 group hover:scale-105 transition-transform">
+                    <span class="font-hero text-3xl text-black">MARCA 4</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEWSLETTER - ESTILO COMIC -->
+    <section id="contacto" class="py-24 bg-comic-red relative overflow-hidden">
+        <!-- Onomatopeyas decorativas -->
+        <div class="absolute top-10 left-10 onomatopoeia text-white text-8xl opacity-20 hidden md:block">BANG!</div>
+        <div class="absolute bottom-10 right-10 onomatopoeia text-white text-8xl opacity-20 hidden md:block">POW!</div>
+        
+        <div class="max-w-4xl mx-auto px-4 text-center relative z-10">
+            <!-- Título -->
+            <div class="mb-8">
+                <div class="inline-block mb-6">
+                    <div class="w-20 h-20 bg-comic-yellow border-5 border-black rounded-full flex items-center justify-center animate-pulse">
+                        <i class="fas fa-bolt text-4xl text-black"></i>
+                    </div>
+                </div>
+                <h2 class="comic-text text-6xl md:text-7xl text-white mb-6">
+                    ¡ÚNETE AL ESCUADRÓN!
+                </h2>
+                <p class="font-body text-2xl text-white font-bold">
+                    Suscríbete para recibir contenido EXCLUSIVO, noticias y ¡mucho más!
+                </p>
+            </div>
+            
+            <!-- Formulario -->
+            <form class="flex flex-col sm:flex-row gap-4 max-w-2xl mx-auto mb-8">
+                <input type="email" 
+                       placeholder="tu@email.com" 
+                       required
+                       class="flex-1 px-8 py-5 text-xl font-comic border-5 border-black focus:outline-none focus:ring-4 focus:ring-comic-yellow">
+                <button type="submit" class="comic-btn bg-black text-white hover:bg-comic-yellow hover:text-black">
+                    <i class="fas fa-paper-plane mr-2"></i> ¡SUSCRIBIRSE!
+                </button>
+            </form>
+            
+            <!-- Beneficios -->
+            <div class="flex flex-wrap justify-center gap-6">
+                <div class="comic-panel bg-white px-6 py-3">
+                    <span class="font-comic text-lg font-bold text-black">
+                        <i class="fas fa-gift text-comic-red mr-2"></i> Contenido Exclusivo
+                    </span>
+                </div>
+                <div class="comic-panel bg-white px-6 py-3">
+                    <span class="font-comic text-lg font-bold text-black">
+                        <i class="fas fa-shield-alt text-comic-blue mr-2"></i> Sin Spam
+                    </span>
+                </div>
+                <div class="comic-panel bg-white px-6 py-3">
+                    <span class="font-comic text-lg font-bold text-black">
+                        <i class="fas fa-star text-comic-yellow mr-2"></i> 100% Gratis
+                    </span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER ESTILO COMIC -->
+    <footer class="bg-black text-white py-16 border-t-8 border-comic-red">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-12 mb-12">
+                <!-- Logo y descripción -->
+                <div class="space-y-6">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-14 h-14 bg-comic-red border-4 border-white flex items-center justify-center">
+                            <span class="text-3xl font-hero text-white">M</span>
+                        </div>
+                        <span class="text-2xl font-hero">TU NOMBRE</span>
+                    </div>
+                    <p class="font-body text-gray-300 leading-relaxed">
+                        Creando contenido ÉPICO desde 2023. ¡Únete a la aventura!
+                    </p>
+                    <div class="flex gap-3">
+                        <a href="#" class="w-12 h-12 bg-comic-red border-2 border-white flex items-center justify-center hover:scale-110 transition-transform">
+                            <i class="fab fa-youtube text-xl"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 bg-comic-blue border-2 border-white flex items-center justify-center hover:scale-110 transition-transform">
+                            <i class="fab fa-instagram text-xl"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 bg-white text-black border-2 border-white flex items-center justify-center hover:scale-110 transition-transform">
+                            <i class="fab fa-twitter text-xl"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 bg-purple-600 border-2 border-white flex items-center justify-center hover:scale-110 transition-transform">
+                            <i class="fab fa-twitch text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Navegación -->
+                <div>
+                    <h3 class="font-comic text-xl font-bold mb-6 text-comic-yellow">NAVEGACIÓN</h3>
+                    <ul class="space-y-3 font-body">
+                        <li><a href="#inicio" class="hover:text-comic-red transition-colors">→ Inicio</a></li>
+                        <li><a href="#sobre-mi" class="hover:text-comic-red transition-colors">→ Sobre Mí</a></li>
+                        <li><a href="#videos" class="hover:text-comic-red transition-colors">→ Videos</a></li>
+                        <li><a href="#contacto" class="hover:text-comic-red transition-colors">→ Contacto</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Redes -->
+                <div>
+                    <h3 class="font-comic text-xl font-bold mb-6 text-comic-yellow">REDES SOCIALES</h3>
+                    <ul class="space-y-3 font-body">
+                        <li><a href="#" class="hover:text-comic-red transition-colors">→ YouTube</a></li>
+                        <li><a href="#" class="hover:text-comic-red transition-colors">→ Instagram</a></li>
+                        <li><a href="#" class="hover:text-comic-red transition-colors">→ Twitter</a></li>
+                        <li><a href="#" class="hover:text-comic-red transition-colors">→ Twitch</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Legal -->
+                <div>
+                    <h3 class="font-comic text-xl font-bold mb-6 text-comic-yellow">LEGAL</h3>
+                    <ul class="space-y-3 font-body">
+                        <li><a href="#" class="hover:text-comic-red transition-colors">→ Privacidad</a></li>
+                        <li><a href="#" class="hover:text-comic-red transition-colors">→ Términos</a></li>
+                        <li><a href="#" class="hover:text-comic-red transition-colors">→ Contacto</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Copyright -->
+            <div class="border-t-4 border-comic-red pt-8 text-center">
+                <p class="font-comic text-lg">
+                    © 2026 TU NOMBRE - Todos los derechos reservados | Made with 
+                    <span class="text-comic-red text-2xl">❤️</span> 
+                    for HEROES!
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Smooth Scroll Script -->
+    <script>
+        // Smooth scroll para los enlaces
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Animación de shake al hacer hover en onomatopeyas
+        const onomatopoeias = document.querySelectorAll('.onomatopoeia');
+        onomatopoeias.forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                el.style.animation = 'shake 0.5s';
+            });
+            el.addEventListener('animationend', () => {
+                el.style.animation = 'pow 1s ease-in-out infinite';
+            });
+        });
+    </script>
+</body>
+</html>
